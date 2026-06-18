@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: polymarket-worldcup-monitor
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    autoDeploy: true

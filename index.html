@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polymarket 世界杯盘口监控</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Polymarket · FIFA World Cup 2026</p>
+          <h1>世界杯盘口监控</h1>
+          <p class="hero-copy">
+            刷新即可拉取 Polymarket 最新公开市场数据。重点关注胜平负与比分盘口，其它冠军、晋级、总进球等市场会自动分类。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="refreshBtn" class="primary-btn">刷新数据</button>
+          <label class="switch">
+            <input id="includeClosed" type="checkbox" />
+            <span>包含已关闭市场</span>
+          </label>
+        </div>
+      </section>
+
+      <section id="statusPanel" class="status-panel">
+        <span id="statusText">准备加载数据</span>
+        <span id="updatedAt">—</span>
+      </section>
+
+      <section id="summaryGrid" class="summary-grid"></section>
+
+      <section id="historyPanel" class="history-panel">
+        <div class="section-title-row">
+          <div>
+            <h2>历史胜负分析</h2>
+            <p>实时拉取已完赛胜平负市场，按开赛前最后 CLOB 价格回测 Polymarket 最高概率预测是否命中。</p>
+          </div>
+          <button id="historyRefreshBtn" class="ghost-btn">重新拉取</button>
+        </div>
+        <div id="historyStatus" class="history-status">正在准备拉取历史数据…</div>
+        <div id="historySummaryGrid" class="history-summary-grid"></div>
+        <button id="historyInsightToggleBtn" class="ghost-btn compact-btn hidden">展开关键观察</button>
+        <div id="historyInsight" class="notice hidden"></div>
+        <div id="historyTableWrap" class="history-table-wrap"></div>
+      </section>
+
+      <section class="match-section">
+        <div class="section-title-row">
+          <div>
+            <h2>每场比赛盘口</h2>
+            <p>按比赛和日期展示世界杯盘口；重点看胜平负，其它总进球、双方进球盘口作为辅助参考。</p>
+          </div>
+        </div>
+        <div id="matchNavigator" class="match-navigator"></div>
+        <div id="matchBoard" class="match-board"></div>
+      </section>
+
+      <section id="errorPanel" class="error-panel hidden"></section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
